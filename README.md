@@ -32,10 +32,10 @@ Comprehensive Cisco Packet Tracer simulations and network programming implementa
 ### Part B: Network Programming & Algorithms
 | Program | Implementation File | Description |
 | :--- | :--- | :--- |
-| **Part B - 1** | [`crc.c`](crc.c) | Cyclic Redundancy Check (CRC-CCITT) error detection in C |
-| **Part B - 2** | [`leaky.c`](leaky.c) | Leaky Bucket congestion control and traffic shaping in C |
-| **Part B - 3** | [`tcp-server.py`](tcp-server.py), [`tcp-client.py`](tcp-client.py) | TCP Socket File Transfer (client-server) in Python |
-| **Part B - 4** | [`udp-server.py`](udp-server.py), [`udp-client.py`](udp-client.py) | UDP Socket File Transfer (client-server) in Python |
+| **Part B - 1** | [`leaky.c`](leaky.c) | Leaky Bucket congestion control and traffic shaping in C |
+| **Part B - 2** | [`tcp-server.py`](tcp-server.py), [`tcp-client.py`](tcp-client.py) | TCP Socket File Transfer (client-server) in Python |
+| **Part B - 3** | [`udp-server.py`](udp-server.py), [`udp-client.py`](udp-client.py) | UDP Socket File Transfer (client-server) in Python |
+| **Part B - 4** | [`crc.c`](crc.c) | Cyclic Redundancy Check (CRC-CCITT) error detection in C |
 
 ---
 
@@ -180,7 +180,61 @@ Comprehensive Cisco Packet Tracer simulations and network programming implementa
 
 ---
 
-### Part B - Program 1: Cyclic Redundancy Check (CRC-CCITT) Error Detection
+### Part B - Program 1: Leaky Bucket Traffic Shaping
+- **Source Code**: [`leaky.c`](leaky.c)
+- **Objective**: Shape bursty network traffic into a constant output rate using the Leaky Bucket congestion control algorithm.
+- **Algorithm**: Each second, add arriving packets to the bucket, drop whatever exceeds the bucket capacity, then transmit at most the fixed output rate. After the last arrival, continue draining until the bucket is empty.
+
+#### How to Compile and Run:
+```bash
+gcc leaky.c -o leaky
+./leaky
+```
+
+#### Screenshot:
+![Leaky Bucket Output](1BM24CS253-CN-PartB-LeakyBucket.png)
+
+---
+
+### Part B - Program 2: TCP Socket File Transfer
+- **Source Code**: [`tcp-server.py`](tcp-server.py), [`tcp-client.py`](tcp-client.py), [`sample.txt`](sample.txt)
+- **Objective**: Implement client-server socket communication over TCP stream sockets (`127.0.0.1:65432`) for requesting and transferring text files.
+
+#### How to Run:
+```bash
+python tcp-server.py   # terminal 1
+python tcp-client.py   # terminal 2, enter sample.txt
+```
+
+#### Screenshots:
+**TCP Server:**
+![TCP Server](1BM24CS253-CN-PartB-TCP-server.png)
+
+**TCP Client:**
+![TCP Client](1BM24CS253-CN-PartB-TCP-client.png)
+
+---
+
+### Part B - Program 3: UDP Socket File Transfer
+- **Source Code**: [`udp-server.py`](udp-server.py), [`udp-client.py`](udp-client.py), [`sample.txt`](sample.txt)
+- **Objective**: Implement datagram-based socket communication over UDP (`127.0.0.1:5005`) for requesting and transmitting file content without connection overhead.
+
+#### How to Run:
+```bash
+python udp-server.py   # terminal 1, stop with Ctrl+C
+python udp-client.py   # terminal 2, enter sample.txt
+```
+
+#### Screenshots:
+**UDP Server:**
+![UDP Server](1BM24CS253-CN-PartB-UDP-server.png)
+
+**UDP Client:**
+![UDP Client](1BM24CS253-CN-PartB-UDP-client.png)
+
+---
+
+### Part B - Program 4: Cyclic Redundancy Check (CRC-CCITT) Error Detection
 - **Source Code**: [`crc.c`](crc.c)
 - **Objective**: Implement error detection using the Cyclic Redundancy Check (CRC-CCITT) polynomial code (`10001000000100001`) in C.
 - **Algorithm**:
@@ -203,60 +257,6 @@ gcc crc.c -o crc
 
 **Transmission Error Detected:**
 ![CRC with error](1BM24CS253-CN-PartB-CRC-error.png)
-
----
-
-### Part B - Program 2: Leaky Bucket Traffic Shaping
-- **Source Code**: [`leaky.c`](leaky.c)
-- **Objective**: Shape bursty network traffic into a constant output rate using the Leaky Bucket congestion control algorithm.
-- **Algorithm**: Each second, add arriving packets to the bucket, drop whatever exceeds the bucket capacity, then transmit at most the fixed output rate. After the last arrival, continue draining until the bucket is empty.
-
-#### How to Compile and Run:
-```bash
-gcc leaky.c -o leaky
-./leaky
-```
-
-#### Screenshot:
-![Leaky Bucket Output](1BM24CS253-CN-PartB-LeakyBucket.png)
-
----
-
-### Part B - Program 3: TCP Socket File Transfer
-- **Source Code**: [`tcp-server.py`](tcp-server.py), [`tcp-client.py`](tcp-client.py), [`sample.txt`](sample.txt)
-- **Objective**: Implement client-server socket communication over TCP stream sockets (`127.0.0.1:65432`) for requesting and transferring text files.
-
-#### How to Run:
-```bash
-python tcp-server.py   # terminal 1
-python tcp-client.py   # terminal 2, enter sample.txt
-```
-
-#### Screenshots:
-**TCP Server:**
-![TCP Server](1BM24CS253-CN-PartB-TCP-server.png)
-
-**TCP Client:**
-![TCP Client](1BM24CS253-CN-PartB-TCP-client.png)
-
----
-
-### Part B - Program 4: UDP Socket File Transfer
-- **Source Code**: [`udp-server.py`](udp-server.py), [`udp-client.py`](udp-client.py), [`sample.txt`](sample.txt)
-- **Objective**: Implement datagram-based socket communication over UDP (`127.0.0.1:5005`) for requesting and transmitting file content without connection overhead.
-
-#### How to Run:
-```bash
-python udp-server.py   # terminal 1, stop with Ctrl+C
-python udp-client.py   # terminal 2, enter sample.txt
-```
-
-#### Screenshots:
-**UDP Server:**
-![UDP Server](1BM24CS253-CN-PartB-UDP-server.png)
-
-**UDP Client:**
-![UDP Client](1BM24CS253-CN-PartB-UDP-client.png)
 
 ---
 
@@ -286,5 +286,5 @@ python udp-client.py   # terminal 2, enter sample.txt
 - Analyze packet lifetimes and verify hop-by-hop Time To Live (TTL) decrementation across routed networks.
 - Understand Address Resolution Protocol (ARP) mechanics for IP-to-MAC resolution.
 - Deploy unified wired and wireless networks using wireless access points and client laptop NICs.
+- Implement traffic shaping (Leaky Bucket) in C and TCP/UDP socket communication in Python.
 - Programmatically implement modulo-2 polynomial division for CRC error detection in data communication.
-- Implement traffic shaping (Leaky Bucket) and network socket communication (TCP/UDP) in Python.
