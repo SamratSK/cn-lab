@@ -1,16 +1,23 @@
-
+"""TCP file transfer - client.  Samrat S K (1BM24CS253)"""
 import socket
 
-HOST = '127.0.0.1'  # server address
-PORT = 65432        # same port as server
+SERVER = ("127.0.0.1", 65432)  # must match the server
 
-filename = input("Enter file name to request: ")
 
-with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as client_socket:
-    client_socket.connect((HOST, PORT))
-    client_socket.sendall(filename.encode())
+def request_file(filename):
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as client:
+        client.connect(SERVER)
+        client.sendall(filename.encode())
+        return client.recv(4096).decode()
 
-    data = client_socket.recv(4096).decode()
 
+def main():
+    print("=== TCP Client | Samrat S K | 1BM24CS253 ===")
+    filename = input("Enter file name to request: ")
+    content = request_file(filename)
     print("\n--- File Content ---")
-    print(data)
+    print(content)
+
+
+if __name__ == "__main__":
+    main()

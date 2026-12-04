@@ -1,81 +1,67 @@
-
+/*
+ * Leaky Bucket Congestion Control
+ * Samrat S K (1BM24CS253)
+ */
 #include <stdio.h>
 
-int min(int x, int y)
+#define MAX_SECONDS 25
+
+/* Prompt for an integer; returns 0 on bad input or a value below `lowest`. */
+static int read_value(const char *prompt, int *out, int lowest)
 {
-    if (x < y)
-        return x;
-    else
-        return y;
+    printf("%s\n", prompt);
+    return scanf("%d", out) == 1 && *out >= lowest;
 }
 
-int main()
+/* One clock tick: accept the arrival, drop the overflow, leak the rest. */
+static void tick(int second, int arrived, int capacity, int rate, int *stored)
 {
-    int drop = 0, mini, nsec, cap;
-    int count = 0, i, inp[25], process;
+    int dropped = 0;
 
-    printf("Enter the bucket size:\n");
-    scanf("%d", &cap);
+    *stored += arrived;
+    if (*stored > capacity) {
+        dropped = *stored - capacity;
+        *stored = capacity;
+    }
 
-    printf("Enter the processing rate:\n");
-    scanf("%d", &process);
+    int sent = *stored < rate ? *stored : rate;
+    *stored -= sent;
 
-    printf("Enter the number of seconds you want to simulate:\n");
-    scanf("%d", &nsec);
+    printf("%d\t %d\t\t%d\t\t%d\t\t %d\n", second, arrived, sent, *stored, dropped);
+}
 
-    for (i = 0; i < nsec; i++)
-    {
-        printf("Enter the size of the packet entering at %d sec:\n", i + 1);
-        scanf("%d", &inp[i]);
+int main(void)
+{
+    int capacity, rate, seconds, arrivals[MAX_SECONDS];
+    int stored = 0, t;
+
+    printf("=== Leaky Bucket | Samrat S K | 1BM24CS253 ===\n\n");
+
+    if (!read_value("Enter the bucket size:", &capacity, 0) ||
+        !read_value("Enter the processing rate:", &rate, 1) ||
+        !read_value("Enter the number of seconds you want to simulate:", &seconds, 0) ||
+        seconds > MAX_SECONDS) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    for (t = 0; t < seconds; t++) {
+        printf("Enter the size of the packet entering at %d sec:\n", t + 1);
+        if (scanf("%d", &arrivals[t]) != 1 || arrivals[t] < 0) {
+            printf("Invalid input.\n");
+            return 1;
+        }
     }
 
     printf("\nSecond | Packet Received | Packet Sent | Packet Left | Dropped\n");
     printf("--------------------------------------------------------------\n");
 
-    for (i = 0; i < nsec; i++)
-    {
-        count += inp[i];
+    for (t = 0; t < seconds; t++)
+        tick(t + 1, arrivals[t], capacity, rate, &stored);
 
-        if (count > cap)
-        {
-            drop = count - cap;
-            count = cap;
-        }
-
-        printf("%d\t %d\t\t", i + 1, inp[i]);
-
-        mini = min(count, process);
-
-        printf("%d\t\t", mini);
-
-        count = count - mini;
-
-        printf("%d\t\t %d\n", count, drop);
-
-        drop = 0;
-    }
-
-    // Process the remaining packets
-    for (; count != 0; i++)
-    {
-        if (count > cap)
-        {
-            drop = count - cap;
-            count = cap;
-        }
-
-        printf("%d\t 0\t\t", i + 1);
-
-        mini = min(count, process);
-
-        printf("%d\t\t", mini);
-
-        count = count - mini;
-
-        printf("%d\t\t %d\n", count, drop);
-
-        drop = 0;
-    }
+    /* No more arrivals: keep leaking until the bucket is empty. */
+    for (; stored > 0; t++)
+        tick(t + 1, 0, capacity, rate, &stored);
 
     return 0;
 }
