@@ -47,7 +47,7 @@ Comprehensive Cisco Packet Tracer simulations and network programming implementa
 - **Expected Observation**: Devices connected to the switch forward frames selectively based on MAC address learning, while the hub broadcasts incoming frames to all ports. End devices communicate successfully within their respective LAN segments.
 
 #### Screenshot:
-![Lab 1 Output](1BM24CS253-CN-LAB1-output.png)
+*Screenshot pending.*
 
 ---
 
@@ -57,7 +57,7 @@ Comprehensive Cisco Packet Tracer simulations and network programming implementa
 - **Expected Observation**: Valid direct links yield prompt replies; unconfigured routes generate `Destination host unreachable`, while inactive links result in `Request timed out`.
 
 #### Screenshot:
-![Lab 2 Output](1BM24CS253-CN-LAB2-output.png)
+*Screenshot pending.*
 
 ---
 
@@ -67,7 +67,7 @@ Comprehensive Cisco Packet Tracer simulations and network programming implementa
 - **Expected Observation**: Host PCs receive IP addresses automatically from their designated IP pools, and inter-LAN communication succeeds.
 
 #### Screenshot:
-![Lab 3 Output](1BM24CS253-CN-LAB3-output.png)
+*Screenshot pending.*
 
 ---
 
@@ -206,12 +206,8 @@ python tcp-server.py   # terminal 1
 python tcp-client.py   # terminal 2, enter sample.txt
 ```
 
-#### Screenshots:
-**TCP Server:**
-![TCP Server](1BM24CS253-CN-PartB-TCP-server.png)
-
-**TCP Client:**
-![TCP Client](1BM24CS253-CN-PartB-TCP-client.png)
+#### Screenshot:
+![TCP Client and Server](1BM24CS253-CN-PartB-TCP.png)
 
 ---
 
@@ -225,12 +221,8 @@ python udp-server.py   # terminal 1, stop with Ctrl+C
 python udp-client.py   # terminal 2, enter sample.txt
 ```
 
-#### Screenshots:
-**UDP Server:**
-![UDP Server](1BM24CS253-CN-PartB-UDP-server.png)
-
-**UDP Client:**
-![UDP Client](1BM24CS253-CN-PartB-UDP-client.png)
+#### Screenshot:
+![UDP Client and Server](1BM24CS253-CN-PartB-UDP.png)
 
 ---
 
