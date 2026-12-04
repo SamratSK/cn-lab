@@ -1,28 +1,33 @@
-
-import socket
+"""TCP file transfer - server.  Samrat S K (1BM24CS253)"""
 import os
+import socket
 
-HOST = '127.0.0.1'  # localhost
-PORT = 65432        # arbitrary non-privileged port
+HOST, PORT = "127.0.0.1", 65432
 
-with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server_socket:
-    server_socket.bind((HOST, PORT))
-    server_socket.listen()
 
-    print(f"Server listening on {HOST}:{PORT}")
+def load_reply(filename):
+    """Return the file's contents, or an error message if it does not exist."""
+    if not os.path.isfile(filename):
+        return "File not found."
+    with open(filename, "r") as source:
+        return source.read()
 
-    conn, addr = server_socket.accept()
 
-    with conn:
-        print(f"Connected by {addr}")
+def main():
+    print("=== TCP Server | Samrat S K | 1BM24CS253 ===")
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
+        server.bind((HOST, PORT))
+        server.listen()
+        print(f"Server listening on {HOST}:{PORT}")
 
-        filename = conn.recv(1024).decode()
+        conn, addr = server.accept()  # serves a single client, then exits
+        with conn:
+            print(f"Connected by {addr}")
+            filename = conn.recv(1024).decode()
+            print(f"Client requested file: {filename}")
+            conn.sendall(load_reply(filename).encode())
+            print("Response sent.")
 
-        if os.path.isfile(filename):
-            with open(filename, 'r') as f:
-                content = f.read()
 
-            conn.sendall(content.encode())
-
-        else:
-            conn.sendall(b"File not found.")
+if __name__ == "__main__":
+    main()

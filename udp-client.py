@@ -1,17 +1,23 @@
-
+"""UDP file transfer - client.  Samrat S K (1BM24CS253)"""
 import socket
 
-HOST = "127.0.0.1"
-PORT = 5005
+SERVER = ("127.0.0.1", 5005)  # must match the server
 
-client_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 
-filename = input("Enter filename to request: ")
-client_socket.sendto(filename.encode(), (HOST, PORT))
+def request_file(filename):
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as client:
+        client.sendto(filename.encode(), SERVER)
+        data, _ = client.recvfrom(4096)
+        return data.decode()
 
-data, _ = client_socket.recvfrom(4096)
 
-print("\n--- File Content ---")
-print(data.decode())
+def main():
+    print("=== UDP Client | Samrat S K | 1BM24CS253 ===")
+    filename = input("Enter filename to request: ")
+    content = request_file(filename)
+    print("\n--- File Content ---")
+    print(content)
 
-client_socket.close()
+
+if __name__ == "__main__":
+    main()
