@@ -206,12 +206,8 @@ python tcp-server.py   # terminal 1
 python tcp-client.py   # terminal 2, enter sample.txt
 ```
 
-#### Screenshots:
-**TCP Server:**
-![TCP Server](1BM24CS253-CN-PartB-TCP-server.png)
-
-**TCP Client:**
-![TCP Client](1BM24CS253-CN-PartB-TCP-client.png)
+#### Screenshot:
+![TCP Client and Server](1BM24CS253-CN-PartB-TCP.png)
 
 ---
 
@@ -225,12 +221,8 @@ python udp-server.py   # terminal 1, stop with Ctrl+C
 python udp-client.py   # terminal 2, enter sample.txt
 ```
 
-#### Screenshots:
-**UDP Server:**
-![UDP Server](1BM24CS253-CN-PartB-UDP-server.png)
-
-**UDP Client:**
-![UDP Client](1BM24CS253-CN-PartB-UDP-client.png)
+#### Screenshot:
+![UDP Client and Server](1BM24CS253-CN-PartB-UDP.png)
 
 ---
 
